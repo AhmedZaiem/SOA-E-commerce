@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getUserById, updateUser } from "../../api/userApi";
+import { getUserById } from "../../api/userApi";
 import { auth } from "../../utils/auth";
 
 export default function UserProfile(){

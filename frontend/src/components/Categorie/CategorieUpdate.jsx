@@ -2,20 +2,30 @@ import React, { useEffect, useState } from "react";
 import { getCategoryById, updateCategory } from "../../api/categorieApi";
 import { useNavigate, useParams } from "react-router-dom";
 
-export default function CategorieUpdate(){
+export default function CategorieUpdate() {
   const { id } = useParams();
   const [name, setName] = useState("");
   const navigate = useNavigate();
 
-  useEffect(()=>{
-    // getCategoryById(id).then(res=>setName(res.data.name));
-    setName("Mock Category");
-  },[id]);
+  useEffect(() => {
+    try {
+      getCategoryById(id).then(res => setName(res.data.name));
+    } catch (error) {
+      console.log(error)
+    }
+
+  }, [id]);
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    // updateCategory(id,{name}).then(()=>navigate('/dashboard/categories'));
-    navigate('/dashboard/categories');
+    try {
+      e.preventDefault();
+      updateCategory(id, { libelle:name }).then(() => navigate('/dashboard/categories'));
+      alert("category updated")
+      navigate('/dashboard/categories');
+    } catch (error) {
+      alert("failed to update category")
+    }
+
   };
 
   return (
@@ -24,7 +34,7 @@ export default function CategorieUpdate(){
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label>Name</label>
-          <input className="form-control" value={name} onChange={e=>setName(e.target.value)} />
+          <input className="form-control" value={name} onChange={e => setName(e.target.value)} required />
         </div>
         <button className="btn btn-primary">Update</button>
       </form>

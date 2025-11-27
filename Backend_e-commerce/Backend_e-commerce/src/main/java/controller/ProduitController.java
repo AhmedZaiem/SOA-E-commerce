@@ -73,29 +73,14 @@ public class ProduitController {
     }
 
 
-    @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public Produit update(
+    @PutMapping("/{id}")
+    public Produit updateProduit(
             @PathVariable Long id,
-            @RequestPart("produit") Produit produit,
-            @RequestPart(value = "image", required = false) MultipartFile image
-    ) throws IOException {
-
-        if (image != null && !image.isEmpty()) {
-            String fileName = System.currentTimeMillis() + "_" + image.getOriginalFilename();
-            Path uploadDir = Paths.get("uploads");
-
-            if (!Files.exists(uploadDir)) {
-                Files.createDirectories(uploadDir);
-            }
-
-            Path filePath = uploadDir.resolve(fileName);
-            Files.write(filePath, image.getBytes());
-
-            produit.setPhotoURL(fileName);
-        }
-
+            @RequestBody Produit produit
+    ) {
         return produitService.updateProduit(id, produit);
     }
+
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {

@@ -1,10 +1,35 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { auth } from "../../utils/auth";
+import "./Navbar.css";
 
 export default function Navbar() {
   const navigate = useNavigate();
   const user = auth.getUser();
+  const [cartCount, setCartCount] = React.useState(0);
+
+  useEffect(() => {
+    if (!auth.isCustomer()) return;
+
+    const updateCartCount = () => {
+      const user = auth.getUser();
+      if (!user) {
+        setCartCount(0);
+        return;
+      }
+      const userId = user.id;
+      const cart = JSON.parse(localStorage.getItem(`cart_${userId}`)) || [];
+
+      setCartCount(cart.length);
+    }
+
+    updateCartCount();
+    window.addEventListener("cartUpdated", updateCartCount);
+
+    return () => {
+      window.removeEventListener("cartUpdated", updateCartCount);
+    };
+  }, []);
 
   const handleLogout = () => {
     auth.logout();
@@ -12,33 +37,57 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div className="container-fluid">
-        <Link className="navbar-brand" to="/">MyShop</Link>
-        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-          <span className="navbar-toggler-icon"></span>
+    <nav className="custom-navbar">
+      <div className="nav-container">
+        {/* Brand */}
+        <Link className="nav-brand" to="/">
+          MyShop
+        </Link>
+
+        {/* Mobile menu toggle */}
+        <button className="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
 
-        <div className="collapse navbar-collapse" id="nav">
-          <ul className="navbar-nav me-auto">
-            <li className="nav-item"><Link className="nav-link" to="/">Home</Link></li>
-            {auth.isAuthenticated() && <li className="nav-item"><Link className="nav-link" to="/dashboard">Dashboard</Link></li>}
-          </ul>
+        {/* Navigation links */}
+        <div className="nav-menu">
+          <div className="nav-links">
+            <Link className="nav-link" to="/">Home</Link>
+            {auth.isAuthenticated() && user?.role === "ADMIN" && (
+              <Link className="nav-link" to="/dashboard">Dashboard</Link>
+            )}
+            {auth.isCustomer() && (
+              <Link className="nav-link" to="/products">Products</Link>
+            )}
+            {auth.isCustomer() && (
+              <Link className="nav-link cart-link" to="/cart">
+                Cart
+                {cartCount > 0 && (
+                  <span className="cart-badge">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
+            )}
+          </div>
 
-          <ul className="navbar-nav ms-auto">
+          {/* User actions */}
+          <div className="nav-actions">
             {!auth.isAuthenticated() && (
               <>
-                <li className="nav-item"><Link className="nav-link" to="/login">Login</Link></li>
-                <li className="nav-item"><Link className="nav-link" to="/register">Register</Link></li>
+                <Link className="nav-action-link" to="/login">Login</Link>
+                <Link className="nav-action-btn" to="/register">Register</Link>
               </>
             )}
             {auth.isAuthenticated() && (
               <>
-                <li className="nav-item"><span className="nav-link">Hi, {user?.username || "User"}</span></li>
-                <li className="nav-item"><button className="btn btn-sm btn-outline-light" onClick={handleLogout}>Logout</button></li>
+                <span className="user-greeting">Hi, {user?.username || "User"}</span>
+                <button className="logout-btn" onClick={handleLogout}>Logout</button>
               </>
             )}
-          </ul>
+          </div>
         </div>
       </div>
     </nav>

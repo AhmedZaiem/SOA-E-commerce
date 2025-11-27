@@ -15,4 +15,9 @@ export const auth = {
     localStorage.removeItem(USER_KEY);
   },
   isAuthenticated: () => !!localStorage.getItem(TOKEN_KEY),
+  isCustomer: () => {
+    const user = auth.getUser();
+    return user && ["CUSTOMER", "ROLE_CUSTOMER"].includes(user.role.toUpperCase());
+  }
+
 };

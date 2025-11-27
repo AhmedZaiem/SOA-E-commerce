@@ -4,7 +4,7 @@ import UserList from "../components/User/UserList";
 export default function AdminPanel(){
   return (
     <div className="p-4">
-      <h3>Admin Panel</h3>
+      <h3>User List</h3>
       <UserList />
     </div>
   );

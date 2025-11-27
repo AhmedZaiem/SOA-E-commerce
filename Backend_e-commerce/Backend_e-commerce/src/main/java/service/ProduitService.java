@@ -1,5 +1,9 @@
 package service;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,7 +49,10 @@ public class ProduitService {
         produit.setPrix(produitDetails.getPrix());
         produit.setQte(produitDetails.getQte());
         produit.setDateAchat(produitDetails.getDateAchat());
-        produit.setPhotoURL(produitDetails.getPhotoURL());
+
+        if (produitDetails.getPhotoURL() != null &&  !produitDetails.getPhotoURL().isEmpty()) {
+            produit.setPhotoURL(produitDetails.getPhotoURL());
+        }
 
         if (produitDetails.getCategorie() != null && produitDetails.getCategorie().getIdCat() != null) {
             Categorie cat = categorieRepository.findById(produitDetails.getCategorie().getIdCat())
@@ -57,6 +64,21 @@ public class ProduitService {
     }
 
     public void deleteProduit(Long id) {
-        produitRepository.deleteById(id);
+        Produit produit = produitRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Produit not found"));
+
+
+        if (produit.getPhotoURL() != null && !produit.getPhotoURL().isEmpty()) {
+            Path file = Paths.get("uploads").resolve(produit.getPhotoURL());
+            try {
+                Files.deleteIfExists(file);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        produitRepository.deleteProduitFromCommandes(id);
+        produitRepository.forceDelete(id);
+
     }
 }

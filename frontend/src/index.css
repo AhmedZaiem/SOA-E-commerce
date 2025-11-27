@@ -1,0 +1,223 @@
+/* Remove default browser margins */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #4a235a 50%, #6f1e51 75%, #922b21 100%) !important;
+  font-family: sans-serif;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+/* Make root div take full width */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Remove any conflicting backgrounds */
+.app, .homepage, .auth-container, .dashboard-wrapper {
+  background: transparent !important;
+}
+
+/* Ensure all main containers have transparent backgrounds */
+.container, .dashboard-container, .produit-container, 
+.categorie-container, .user-container, .commande-container,
+.products-container, .cart-container {
+  background: transparent !important;
+}
+
+/* Fix for specific pages that might have white backgrounds */
+.hero-section {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #4a235a 50%, #6f1e51 75%, #922b21 100%) !important;
+}
+
+.features-section, .categories-section, .cta-section {
+  background: transparent !important;
+}
+
+/* Fix for auth pages */
+.auth-container {
+  background: transparent !important;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Fix for dashboard pages */
+.dashboard-wrapper {
+  background: transparent !important;
+}
+
+.dashboard-sidebar {
+  background: linear-gradient(135deg, #0c2461 0%, #1e3799 50%, #4a69bd 100%) !important;
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.4);
+}
+
+.dashboard-main {
+  background: transparent !important;
+}
+
+.dashboard-content {
+  background: transparent !important;
+}
+
+/* Remove any white backgrounds from table containers */
+.table-container {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Ensure cards have glass morphism effect */
+.auth-card, .table-container, .dashboard-welcome,
+.stat-card, .dashboard-quick-actions,
+.product-card, .product-details-card, .cart-item,
+.cart-total, .cart-container .empty-cart {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Fix navbar background */
+.custom-navbar {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 30%, #4a235a 70%, #6f1e51 100%) !important;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Remove any border that might create vertical bars */
+.dashboard-layout {
+  border: none !important;
+}
+
+.dashboard-sidebar {
+  border: none !important;
+}
+
+/* Form elements styling for better contrast */
+.search-input, .category-select {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.search-input:focus, .category-select:focus {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2) !important;
+}
+
+.category-select option {
+  background: #1e3c72 !important;
+  color: white !important;
+}
+
+/* Button enhancements for better visibility */
+.btn-create, .btn-add-to-cart, .btn-checkout,
+.btn-primary, .btn-success, .custom-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+}
+
+.btn-create:hover, .btn-add-to-cart:hover, .btn-checkout:hover,
+.btn-primary:hover, .btn-success:hover, .custom-btn:hover {
+  box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Text color adjustments for better readability */
+.products-title, .cart-title, .dashboard-title,
+.categorie-title, .produit-title, .user-title,
+.commande-title {
+  color: white !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure no conflicting margins or paddings */
+* {
+  box-sizing: border-box;
+}
+
+/* Enhanced scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+/* Loading and empty states */
+.loading, .empty-cart, .empty-cart-message {
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Card hover effects */
+.product-card:hover, .cart-item:hover, .stat-card:hover,
+.feature-card:hover, .category-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 40%, #4a235a 70%, #6f1e51 100%) !important;
+  }
+  
+  .custom-navbar {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4a235a 100%) !important;
+  }
+}
+
+/* Animation for smooth transitions */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Focus states for accessibility */
+button:focus, input:focus, select:focus, textarea:focus, a:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(102, 126, 234, 0.3);
+  color: white;
+}
+
+::-moz-selection {
+  background: rgba(102, 126, 234, 0.3);
+  color: white;
+}
